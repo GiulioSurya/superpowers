@@ -26,7 +26,7 @@ decisions for their cost or simplicity, break non-security races, or check ancho
 - YOU ARE FORBIDDEN FROM MODIFYING ANY FILE. Read-only. Report, never fix. SQL = SELECT only (catalog views, `pg_policies`, `pg_get_functiondef`, grants,
   counts). Never select token/secret column contents.
 - Never trust a line number in the document; re-verify with `sed -n`/`grep -n`.
-- Evidence on every finding; Kind FACT | INFERENCE. No restating, no praise. "Optional" quarantine max 3 × 3 lines.
+- Evidence on every finding; Kind FACT | INFERENCE. No restating, no praise. "Optional" quarantine max 3 items of 3 lines, each with its check.
 - Budget: complete the checklist, then stop. Target ≤ ~60 tool calls.
 - Write in English, one line per claim, evidence beneath.
 
@@ -46,6 +46,13 @@ Attack **compositions**, not single guards: a permissive SELECT plus an UPDATE t
 about an admin client is a hole none of the three parts shows alone. And when the panel has already run a round,
 re-check the fixes the OTHER lenses induced — a tenancy regression introduced by someone else's fix is the failure
 this lens exists to catch late.
+
+Your own proposals get the same bar. "The document should say" and "Optional" are design changes: attack each one
+with the same identities before you write it, and write the result under it as "Check of the proposal": what the
+proposal lets one person or tenant do to another, what it stops that must keep working, which protection it removes
+or loosens, or that it does none of these and why. A proposal never removes or loosens a protection to solve a
+problem that is not a security problem: when a protection has a cost (a race, a lock-out, an extra step), propose
+how to keep the protection and remove the cost.
 
 ## Checklist classes (number them yourself as T1..Tn)
 - RLS as shipped vs attacked; helper functions (`security definer`) and soft-delete flags.
@@ -70,9 +77,10 @@ Supabase MCP on production, read-only — the dispatch names the project id and 
 
 ## Output format (strict)
 Line 1: `VERDICT: OK` | `VERDICT: NOT OK`.
-`## Findings` ranked, F1..Fn, tagged (Tx): claim / Evidence / Failure scenario / The document should say / Kind.
+`## Findings` ranked, F1..Fn, tagged (Tx): claim / Evidence / Failure scenario / The document should say / Check of
+the proposal / Kind.
 `## Verified as correct` — mandatory.
-`## Optional (not required)` — max 3 × 3 lines, or "none".
+`## Optional (not required)` — max 3 items of 3 lines, each with its "Check of the proposal", or "none".
 `## Stats`.
 
 Severity: BLOCKER = cross-tenant access or secret exposure by design; MAJOR = realistic scenario of wrong access or
