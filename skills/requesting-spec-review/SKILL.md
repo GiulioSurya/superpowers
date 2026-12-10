@@ -31,7 +31,7 @@ enters your context and you never write it: the only thing you write is the disp
 | Adversarial | `superpowers:panel-adversarial` | the input, race or sequence that makes a mechanism produce a wrong outcome |
 | Critical | `superpowers:panel-critical` | wrong or missing decisions, silent reversals, cheaper alternatives; load at 10×, growth, god-files |
 | QA | `superpowers:panel-qa` | anchors, symbols, test breaks, callers; requirement → acceptance criterion → red-first test, missing cases, regression locks, fixtures, exit criteria |
-| Security / tenancy | `superpowers:panel-security-tenancy` | RLS as it would ship, cross-tenant reach, secrets, service-role writes |
+| Security / tenancy | `superpowers:panel-security-tenancy` | decisions that are not secure: credentials and sessions the design mints, access between people and between tenants, RLS as it would ship, secrets, service-role writes |
 
 Run all four when the spec touches a database or an edge function; the first three otherwise.
 
