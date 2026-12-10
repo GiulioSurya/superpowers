@@ -31,7 +31,7 @@ enters your context and you never write it: the only thing you write is the disp
 | Adversarial | `superpowers:panel-adversarial` | the input, race or sequence that makes a mechanism produce a wrong outcome |
 | Critical | `superpowers:panel-critical` | wrong or missing decisions, silent reversals, cheaper alternatives; load at 10×, growth, god-files |
 | QA | `superpowers:panel-qa` | anchors, symbols, test breaks, callers; requirement → acceptance criterion → red-first test, missing cases, regression locks, fixtures, exit criteria |
-| Security / tenancy | `superpowers:panel-security-tenancy` | RLS as it would ship, cross-tenant reach, secrets, service-role writes |
+| Security / tenancy | `superpowers:panel-security-tenancy` | decisions that are not secure: credentials and sessions the design mints, access between people and between tenants, RLS as it would ship, secrets, service-role writes |
 
 Run all four when the spec touches a database or an edge function; the first three otherwise.
 
@@ -103,7 +103,10 @@ dispatch buys nothing and starts a second source of truth that drifts from the f
    has produced a finding in the next round. For each fix, first ask what already exists that does this; if the
    fix adds a mechanism, run the §1 self-check on it before writing it — round 2 exists to catch exactly these.
    A finding against the text of a criterion your human partner approved is never folded: it waits for them with
-   the spec, as their decision.
+   the spec, as their decision. Nor is a security finding you would answer by keeping the design as it is: an
+   accepted risk, a deferral or a row in a threat table is your human partner's decision, whatever the finding's
+   severity. It waits for them with the spec, with the lens's scenario and its fix, and the document names who
+   accepted a risk, and when, only after they did.
 6. **Re-read the whole revision yourself.** Each lens sees its slice; the defect introduced by your own
    consolidation is visible only to you.
 7. **`git status --short`** in every repo the lenses touched. Their tools deny edits; the check is one call.
@@ -143,7 +146,7 @@ mid-loop interrupts it without adding information.
 | `STOP-OK` | every lens `VERDICT: OK` in the same round or at the delta | spec approved |
 | `STOP-CONVERGE` | at the delta every residual MAJOR is convergent and fixes in one line | fold, no further round |
 | `STOP-STALL` | a round adds no BLOCKER or MAJOR and ≥80% of what came back is NIT, anchors, or restatements | fold, declare convergence |
-| `STOP-CAP` | hard cap: 2 full rounds + 1 delta | residual BLOCKER/MAJOR → your human partner; MINOR/NIT → tasks in the plan |
+| `STOP-CAP` | hard cap: 2 full rounds + 1 delta | residual BLOCKER/MAJOR → your human partner; MINOR/NIT → tasks in the plan, except a security risk you would accept (§3.5) |
 | `STOP-CONFLICT` | two lenses contradict each other on the same finding for two rounds | the only mid-loop question to your human partner |
 
 State the reason and the round numbers in your reply. Then the spec goes to your human partner for review
