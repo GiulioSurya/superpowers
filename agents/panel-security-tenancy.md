@@ -59,9 +59,11 @@ how to keep the protection and remove the cost.
 - Cross-tenant semantics of any "global"/shared row; whose data is acted on and where it is persisted.
 - Cross-boundary identity: the same user crossing a service boundary — which tenant does the far side believe it is?
 - Credentials and sessions the design mints itself (a cookie, a link, a code, a token the platform's own login does
-  not issue): what proves who is behind it; one person per credential; a new value at every authentication;
-  lifetime, logout and revocation decided by the server; what the next person on the same browser or device
-  inherits; what a value copied before its owner authenticated still opens.
+  not issue). Hold each to these rules and report a broken one as not secure, with the rule as the fix: one
+  credential stands for one person, because whoever holds a credential that carries several people acts as any of
+  them; every authentication mints a new value and closes, on that browser or device, what the previous value opened
+  for anyone else; lifetime, logout and revocation are decided by the server; the next person at the same browser
+  or device, and anyone who copied the value earlier, gets nothing.
 - Person-level access inside one tenant: can one person read, or act in the name of, another person of the same
   tenant or the same device, and whose name the audit then records.
 - Service-role writes triggered by user flows (callbacks, internal endpoints): what state binds them to the user.
